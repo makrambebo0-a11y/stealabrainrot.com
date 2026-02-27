@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🌀 STEAL A BRAINROT  & CRY</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: { brainrot: '#ff00ff' } } }
+    }
+  </script>
+  <style>
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(3600deg); } /* دوران كتير عشان يبقى فوضوي */
+    }
+    .wheel-spinning { animation: spin 5s cubic-bezier(0.25, 0.1, 0.25, 1) forwards; }
+    .brainrot-text { font-family: 'Comic Sans MS', cursive; }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-purple-950 to-black text-white min-h-screen transition-colors duration-500 dark:from-gray-950 dark:to-black">
+
+  <!-- Toggle Dark/Light -->
+  <button id="themeToggle" class="fixed top-4 left-4 z-50 bg-white dark:bg-gray-800 text-black dark:text-white px-4 py-2 rounded-full shadow-lg hover:scale-110 transition">
+    🌙 / ☀️
+  </button>
+
+  <div class="container mx-auto px-4 py-12 text-center">
+
+    <h1 class="text-5xl md:text-7xl font-black brainrot-text mb-6 text-pink-500 animate-pulse">
+      STEAL A BRAINROT 🧠🔥 SPIN OR GO HOME
+    </h1>
+
+    <p class="text-2xl mb-8 brainrot-text">
+      اضغط SPIN يا وحش... هتسرق إيه النهاردة؟ 😭💀 Lirilì Larilà ولا Brr Brr Patapim؟؟
+    </p>
+
+    <!-- الـ Wheel -->
+    <div class="relative mx-auto w-80 h-80 md:w-96 md:h-96 mb-12">
+      <div id="wheel" class="absolute inset-0 rounded-full border-8 border-yellow-400 overflow-hidden shadow-2xl bg-gray-900">
+        <div class="absolute inset-0 flex items-center justify-center text-6xl font-black brainrot-text pointer-events-none" id="result">
+          ?
+        </div>
+      </div>
+      <!-- سهم فوق الـ wheel -->
+      <div class="absolute -top-6 left-1/2 transform -translate-x-1/2 text-6xl z-10">▼</div>
+    </div>
+
+    <button id="spinBtn" class="bg-red-600 hover:bg-red-700 text-white text-3xl font-black px-12 py-6 rounded-full shadow-2xl transform hover:scale-110 transition duration-300 brainrot-text">
+      SPIN 🌀🧠💥
+    </button>
+
+    <p id="prize" class="mt-10 text-4xl font-bold brainrot-text hidden animate-bounce">
+      مبروك! سرقت → <span id="won"></span> 🔥🔥
+    </p>
+
+  </div>
+
+  <script>
+    const brainrots = [
+      "Lirilì Larilà 🍝😭", "Noobini Pizzanini 🍕💀", "Brr Brr Patapim ❄️🧠",
+      "Tim Cheese 🧀🤡", "Fluriflura 🌸😂", "Meowl 🐱🔥", "Strawberry Elephant 🍓🐘",
+      "Secret Rainbow Brainrot 🌈✨", "OG Brainrot OG 🗿", "Los Lucky Blocks 🟫🍀",
+      "Nothing... روح نام 😴", "Troll Face Troll 😂🖕"
+    ];
+
+    const spinBtn = document.getElementById('spinBtn');
+    const wheel = document.getElementById('wheel');
+    const result = document.getElementById('result');
+    const prize = document.getElementById('prize');
+    const won = document.getElementById('won');
+
+    spinBtn.addEventListener('click', () => {
+      if (spinBtn.disabled) return;
+      spinBtn.disabled = true;
+      prize.classList.add('hidden');
+
+      // دوران فوضوي
+      wheel.classList.add('wheel-spinning');
+      result.textContent = '🌀🌀🌀';
+
+      setTimeout(() => {
+        wheel.classList.remove('wheel-spinning');
+        const random = Math.floor(Math.random() * brainrots.length);
+        const win = brainrots[random];
+        result.textContent = win;
+        won.textContent = win;
+        prize.classList.remove('hidden');
+
+        // صوت brainrot vibe (اختياري – لو عايز تضيف صوت)
+        // new Audio('https://...some-meme-sound.mp3').play();
+
+        spinBtn.disabled = false;
+        spinBtn.textContent = 'SPIN AGAIN? 😈';
+      }, 5200); // وقت الدوران
+    });
+
+    // Dark/Light toggle
+    const toggle = document.getElementById('themeToggle');
+    toggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      toggle.textContent = document.documentElement.classList.contains('dark') ? '☀️ Light' : '🌙 Dark';
+    });
+  </script>
+
+</body>
+</html>
